@@ -3,14 +3,14 @@ from queue import Queue, Empty
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
-from features import TOOLS, defaults, process
+from features import screenshot, TOOLS, defaults, process
 
 import re
 from time import perf_counter
 
 LIGHT = ("#f5f7fa","#edf1f6","#ffffff","#202934","#526378","#d8dfe8","#0067bb","#e0edfc","#e3e9f1","#166846","#924111")
 DARK = ("#20242b","#191d23","#292e36","#edf2fa","#b2becd","#424b58","#85c6ff","#263f59","#343d49","#8cdeb5","#ffc297")
-ICONS = ["\ue943","\ue8ef","\ue943","\ue774","\ue9d9","\ue8ab","\ue72e","\ue964","\ue80a","\ue8ec","\ue890","\ue823"]
+ICONS = ["\ue943","\ue8ef","\ue943","\ue774","\ue9d9","\ue8ab","\ue72e","\ue964","\ue80a","\ue8ec","\ue890","\ue823","\ue722"]
 
 
 def write(w,s):
@@ -58,6 +58,7 @@ class Action(tk.Canvas):
 class App:
     def __init__(self,root):
         self.root=root
+        self.screen = screenshot.Screen()
         root.title("Integration Developer Toolbox")
         root.geometry(f"{min(1160,root.winfo_screenwidth()-50)}x{min(780,root.winfo_screenheight()-100)}")
         root.minsize(800,580)
@@ -134,6 +135,8 @@ class App:
         label.config(bg=bg,fg=self.blue if active else self.fg)
 
     def save(self):
+        if self.tool == screenshot.NAME:
+            return
         self.cache[self.tool]=(self.mode.get(),[read(w) for w in self.fields],read(self.out))
 
     def editor(self,parent):
@@ -201,6 +204,9 @@ class App:
             self.highlight(key)
         for child in self.main.winfo_children():
             child.destroy()
+        if name == screenshot.NAME:
+            self.screen.show(self, Action)
+            return
         modes,*spec=TOOLS[name]
         mode,values,result=self.cache.get(name,(modes.split("|")[0],[defaults.get(name,""),"",""],""))
         top=tk.Frame(self.main,bg=self.bg)
@@ -281,6 +287,8 @@ class App:
         self.note.config(text="Output copied")
 
     def run(self):
+        if self.tool == screenshot.NAME:
+            return self.screen.run()
         name,mode=self.tool,self.mode.get()
         if name in self.busy:
             return
@@ -318,6 +326,10 @@ class App:
 
 
 if __name__=="__main__":
+    import sys
+    if sys.platform == "win32":
+        # Match the selection overlay to physical pixels on scaled displays.
+        screenshot.c.windll.user32.SetProcessDPIAware()
     root=tk.Tk()
     App(root)
     root.mainloop()

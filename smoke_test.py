@@ -39,6 +39,29 @@ app=t.App(r)
 for name in t.TOOLS:
     app.show(name)
     r.update()
+from unittest.mock import patch
+app.show("Screenshot")
+sample=t.tk.PhotoImage(master=r,width=32,height=16)
+sample.put("#336699",to=(0,0,32,16))
+assert app.screen.choice.get()=="Rectangle"
+assert t.screenshot.dib(sample)[40:44]==bytes([153,102,51,0])
+part=t.screenshot.crop(sample,(2,3,12,9))
+assert (part.width(),part.height())==(10,6)
+app.screen.choice.set("Full screen")
+with patch.object(t.screenshot,"capture",return_value=sample):
+    app.run()
+    r.after(650,r.quit)
+    r.mainloop()
+assert app.screen.image.get(0,0)==(51,102,153)
+app.toggle()
+with TemporaryDirectory() as folder:
+    path=folder+"/sample.png"
+    with patch.object(t.filedialog,"asksaveasfilename",return_value=path):
+        app.screen.save()
+    saved=t.tk.PhotoImage(file=path)
+    assert (saved.width(),saved.height())==(32,16)
+app.screen.clear()
+assert app.screen.image is None
 app.show("JSON Formatter")
 t.write(app.fields[0],"{}")
 app.go.invoke()
@@ -49,4 +72,4 @@ for i in range(50):
     time.sleep(.01)
 assert t.read(app.out)=="{}"
 r.destroy()
-print("12 tools and GUI passed")
+print("13 tools and GUI passed")

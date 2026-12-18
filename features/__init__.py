@@ -13,6 +13,7 @@ from . import (
     uuid_generator,
     data_masking,
     timestamp,
+    screenshot,
 )
 
 MODULES = (
@@ -28,6 +29,7 @@ MODULES = (
     uuid_generator,
     data_masking,
     timestamp,
+    screenshot,
 )
 FEATURES = {module.NAME: module for module in MODULES}
 TOOLS = {name: module.SPEC for name, module in FEATURES.items()}

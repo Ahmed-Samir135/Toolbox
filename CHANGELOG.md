@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added rectangular snipping and full-screen capture on Windows with preview, clipboard copy and PNG export.
+
 - Added setup instructions, a tool reference, and light and dark mode screenshots.
 - Added Git ignore rules for local Python, editor, and temporary files.
 
