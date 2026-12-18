@@ -1,6 +1,6 @@
 # Integration Developer Toolbox
 
-A Windows desktop app with 13 tools for working with API requests, payloads, logs, and spreadsheets. Built with Python and Tkinter. No third-party packages are required.
+A Windows desktop app with 13 tools for working with API requests, payloads, logs, spreadsheets, and screenshots. Built with Python and Tkinter. No third-party packages are required.
 
 ![JSON Formatter in light mode showing an order before and after indentation](screenshots/json-formatter.png)
 
@@ -27,6 +27,15 @@ If Python isn't on your PATH, run `& "C:\path\to\python.exe" toolbox.py` with yo
 
 Drag the divider to resize the editors. Switch themes at the bottom of the sidebar.
 
+## Take a screenshot
+
+Open **Screenshot** in the sidebar. Toolbox hides its window during capture. Both modes use your primary Windows display.
+
+- **Rectangle** (default) — Click **New snip** or press **Ctrl + Enter**. Drag across the dimmed screen and release to preview the selected area. Press **Esc** or right-click during selection to cancel and keep your previous preview.
+- **Full screen** — Select **Full screen**, then click **New snip** or press **Ctrl + Enter** to capture the entire display.
+
+Review the preview before sharing. Choose **Copy image** to paste it into another app with **Ctrl + V**, or **Save PNG** to choose a filename and save at full resolution. **Clear** discards the preview and leaves saved files and clipboard contents unchanged.
+
 ## Tools
 
 | Tool | What it does |
@@ -42,7 +51,7 @@ Drag the divider to resize the editors. Switch themes at the bottom of the sideb
 | Excel Compare | Compares worksheet names, cell values, and formulas in .xlsx files. Formatting is ignored. |
 | UUID Generator | Generates up to 10,000 random UUIDs at a time. |
 | Data Masking | Replaces values for matching JSON keys throughout nested objects and arrays. |
-| Screenshot | Choose Rectangle or Full screen and click New snip. Drag to select on the primary Windows display. Esc cancels. Copy the preview to the clipboard or save a full-resolution PNG. |
+| [Screenshot](#take-a-screenshot) | Capture a selected area or the full primary display, then copy or save the image. |
 | Timestamp | Converts Unix seconds, milliseconds, or ISO 8601 timestamps to UTC and local time. |
 
 **Data handling.** The API Tester sends requests to the URL you enter. Check the destination and headers before sending. Other tools process inputs locally. Review masked output before sharing it, since only the keys you specify are masked.
